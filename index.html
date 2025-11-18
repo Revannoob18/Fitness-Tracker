@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Ikram Fitness Tracker</title>
+	<link rel="stylesheet" href="style.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<div class="app">
+		<header class="app-header">
+			<div class="brand">
+				<div class="logo-circle">
+					<span class="logo-dot"></span>
+				</div>
+				<div class="brand-text">
+					<h1>Fitness Tracker</h1>
+					<p>Fitness tracker harian modern</p>
+				</div>
+			</div>
+
+			<div class="header-actions">
+				<div class="date-display" id="todayDate"></div>
+				<button id="themeToggle" class="icon-button" aria-label="Toggle theme">
+					<span class="icon-sun">☀</span>
+					<span class="icon-moon">🌙</span>
+				</button>
+			</div>
+		</header>
+
+		<main class="app-main">
+			<section class="summary-grid">
+				<article class="summary-card primary">
+					<div class="card-header">
+						<h2>Aktivitas Hari Ini</h2>
+						<span class="tag" id="overallTag">Siap bergerak</span>
+					</div>
+					<div class="ring-wrapper">
+						<div class="progress-ring" data-progress="0">
+							<div class="ring-orbit"></div>
+							<div class="ring-dot"></div>
+							<svg viewBox="0 0 120 120">
+								<defs>
+									<linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+										<stop offset="0%" stop-color="#22c55e" />
+										<stop offset="50%" stop-color="#4f46e5" />
+										<stop offset="100%" stop-color="#a855f7" />
+									</linearGradient>
+									<linearGradient id="ringGradientCalories" x1="0%" y1="0%" x2="100%" y2="100%">
+										<stop offset="0%" stop-color="#f97316" />
+										<stop offset="100%" stop-color="#ef4444" />
+									</linearGradient>
+									<linearGradient id="ringGradientSteps" x1="0%" y1="0%" x2="100%" y2="100%">
+										<stop offset="0%" stop-color="#22c55e" />
+										<stop offset="100%" stop-color="#16a34a" />
+									</linearGradient>
+									<linearGradient id="ringGradientMinutes" x1="0%" y1="0%" x2="100%" y2="100%">
+										<stop offset="0%" stop-color="#38bdf8" />
+										<stop offset="100%" stop-color="#6366f1" />
+									</linearGradient>
+								</defs>
+								<circle class="ring-bg" cx="60" cy="60" r="52" />
+								<circle class="ring-progress ring-main" cx="60" cy="60" r="52" />
+								<circle class="ring-progress ring-calories" cx="60" cy="60" r="44" />
+								<circle class="ring-progress ring-steps" cx="60" cy="60" r="36" />
+								<circle class="ring-progress ring-minutes" cx="60" cy="60" r="28" />
+							</svg>
+							<div class="ring-center">
+								<span id="ringPercent">0%</span>
+								<small id="ringLabel">Belum ada aktivitas</small>
+							</div>
+						</div>
+						<div class="ring-stats">
+							<div>
+								<p>Kalori</p>
+								<strong><span id="caloriesCurrent">0</span>/<span id="caloriesGoal">2200</span> kkal</strong>
+							</div>
+							<div>
+								<p>Langkah</p>
+								<strong><span id="stepsCurrent">0</span>/<span id="stepsGoal">8000</span></strong>
+							</div>
+							<div>
+								<p>Durasi</p>
+								<strong><span id="minutesCurrent">0</span>/<span id="minutesGoal">45</span> menit</strong>
+							</div>
+						</div>
+					</div>
+
+					<div class="target-inline">
+						<div class="target-inline-header">Target harian</div>
+						<form id="goalForm" class="goal-form inline">
+							<div class="field-row">
+								<div class="field-group mini">
+									<label for="goalCalories">Kalori</label>
+									<input type="number" id="goalCalories" min="500" max="4000" value="2200" />
+								</div>
+								<div class="field-group mini">
+									<label for="goalSteps">Langkah</label>
+									<input type="number" id="goalSteps" min="1000" max="30000" value="8000" />
+								</div>
+								<div class="field-group mini">
+									<label for="goalMinutes">Menit</label>
+									<input type="number" id="goalMinutes" min="10" max="180" value="45" />
+								</div>
+							</div>
+							<button type="button" id="saveGoals" class="ghost-button small">Update</button>
+						</form>
+					</div>
+				</article>
+
+				<article class="summary-card secondary compact">
+					<div class="card-header">
+						<h2>Streak & Mood</h2>
+						<span class="tag subtle" id="streakTag">Hari ke-0</span>
+					</div>
+					<div class="activity-form">
+						<div class="field-row">
+							<div class="field-group mini">
+								<label>Streak aktif</label>
+								<input type="text" id="streakDisplay" readonly value="0 hari berturut-turut" />
+							</div>
+							<div class="field-group mini">
+								<label>Suasana hati hari ini</label>
+								<select id="moodSelect">
+									<option value="great">💚 Semangat banget</option>
+									<option value="good" selected>💙 Cukup semangat</option>
+									<option value="tired">💛 Agak lelah</option>
+									<option value="down">🖤 Kurang mood</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<article class="summary-card">
+					<div class="card-header">
+						<h2>Tambah Aktivitas</h2>
+						<span class="tag subtle">Manual</span>
+					</div>
+					<form id="activityForm" class="activity-form">
+						<div class="field-group">
+							<label for="activityType">Jenis latihan</label>
+							<div class="chips" id="activityChips">
+								<button type="button" data-value="Cardio" class="chip active">Cardio</button>
+								<button type="button" data-value="Lari" class="chip">Lari</button>
+								<button type="button" data-value="Kekuatan" class="chip">Kekuatan</button>
+								<button type="button" data-value="Yoga" class="chip">Yoga</button>
+								<button type="button" data-value="Sepeda" class="chip">Sepeda</button>
+								<button type="button" data-value="Renang" class="chip">Renang</button>
+								<button type="button" data-value="HIIT" class="chip">HIIT</button>
+								<button type="button" data-value="Peregangan" class="chip">Peregangan</button>
+								<button type="button" data-value="Push Up" class="chip">Push Up</button>
+								<button type="button" data-value="Sit Up" class="chip">Sit Up</button>
+								<button type="button" data-value="Pull Up" class="chip">Pull Up</button>
+							</div>
+							<input type="hidden" id="activityType" name="activityType" value="Cardio" />
+						</div>
+
+						<div class="field-row">
+							<div class="field-group">
+								<label for="duration">Durasi (menit)</label>
+								<input type="number" id="duration" name="duration" min="5" max="240" value="30" required />
+							</div>
+							<div class="field-group">
+								<label for="intensity">Intensitas</label>
+								<select id="intensity" name="intensity">
+									<option value="low">Rendah</option>
+									<option value="medium" selected>Sedang</option>
+									<option value="high">Tinggi</option>
+								</select>
+							</div>
+						</div>
+
+						<div class="field-row">
+							<div class="field-group">
+								<label for="calories">Perkiraan kalori</label>
+								<input type="number" id="calories" name="calories" min="10" max="1500" value="200" required />
+							</div>
+							<div class="field-group">
+								<label for="steps">Langkah (opsional)</label>
+								<input type="number" id="steps" name="steps" min="0" max="30000" placeholder="0" />
+							</div>
+						</div>
+
+						<div class="field-row">
+							<div class="field-group">
+								<label for="reps">Jumlah repetisi (opsional)</label>
+								<input type="number" id="reps" name="reps" min="0" max="500" placeholder="contoh: 12" />
+							</div>
+							<div class="field-group reps-sets-group" id="repsSetsGroup">
+								<label for="sets">Jumlah set (opsional)</label>
+								<input type="number" id="sets" name="sets" min="0" max="50" placeholder="contoh: 3" />
+							</div>
+						</div>
+
+						<button type="submit" class="primary-button">Simpan Aktivitas</button>
+					</form>
+				</article>
+
+			</section>
+
+			<section class="activity-section">
+				<header class="section-header">
+					<h2>Riwayat Aktivitas</h2>
+					<div class="section-actions">
+						<select id="filterSelect" class="filter-select">
+							<option value="all">Semua</option>
+							<option value="today" selected>Hari ini</option>
+							<option value="week">7 hari terakhir</option>
+						</select>
+						<button id="clearActivities" class="text-button">Bersihkan</button>
+					</div>
+				</header>
+
+				<div id="emptyState" class="empty-state">
+					<div class="empty-illustration">
+						<span>🏃‍♀️</span>
+					</div>
+					<p>Belum ada aktivitas tercatat. Mulai dengan menambah latihan pertama Anda hari ini.</p>
+				</div>
+
+				<ul id="activityList" class="activity-list"></ul>
+			</section>
+		</main>
+
+		<footer class="app-footer">
+			<p>Fitness Tracker &middot; Dibuat untuk membantu kamu tetap konsisten 💪</p>
+		</footer>
+	</div>
+
+	<div id="toast" class="toast" aria-live="polite"></div>
+
+	<script src="script.js"></script>
+</body>
+</html>
